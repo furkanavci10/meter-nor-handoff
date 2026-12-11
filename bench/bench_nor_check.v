@@ -102,6 +102,18 @@ module bench_nor_check;
             end
             $finish;
         end
+        if (testcase == 5 || testcase == 6) begin
+            expect_byte(512, 8'h4d);
+            expect_byte(513, 8'h31);
+            expect_byte(516, 8'h09);
+            expect_byte(46, 8'h43);
+            expect_byte(566, testcase == 5 ? 8'h43 : 8'h42);
+            expect_byte(689, testcase == 5 ? 8'h5a : 8'hff);
+            $display("case=%0d original=43 duplicate=%02x last_slot_seal=%02x",
+                     testcase, testcase == 5 ? 8'h43 : 8'h42,
+                     testcase == 5 ? 8'h5a : 8'hff);
+            $finish;
+        end
         issue(1, 0, 16, 8'h5a);
         expect_done(24, 1);
         issue(1, 256, 4, 8'h00);
