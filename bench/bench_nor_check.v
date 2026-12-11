@@ -106,11 +106,11 @@ module bench_nor_check;
             expect_byte(512, 8'h4d);
             expect_byte(513, 8'h31);
             expect_byte(516, 8'h09);
-            expect_byte(46, 8'h43);
-            expect_byte(566, testcase == 5 ? 8'h43 : 8'h42);
+            expect_byte(46, 8'h47);
+            expect_byte(566, testcase == 5 ? 8'h47 : 8'h46);
             expect_byte(689, testcase == 5 ? 8'h5a : 8'hff);
-            $display("case=%0d original=43 duplicate=%02x last_slot_seal=%02x",
-                     testcase, testcase == 5 ? 8'h43 : 8'h42,
+            $display("case=%0d original=47 duplicate=%02x last_slot_seal=%02x",
+                     testcase, testcase == 5 ? 8'h47 : 8'h46,
                      testcase == 5 ? 8'h5a : 8'hff);
             $finish;
         end
