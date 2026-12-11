@@ -30,3 +30,5 @@ M1 只使用扇区 2。扇区头 0–1 为 ASCII `M1`，2–3 为原段首记录
 `m1-equivalent.mem` 保留第一个原段及在工位完整复制的全部编号。`m1-mismatch-and-tear.mem` 中有一个完整但与原件不一致的槽和一个未完成槽。可用 `python3 bench/generate-m1.py` 重新生成这两份合成盘面。
 
 `python3 bench/inspect-m1.py media/m1-equivalent.mem` 在磁盘层展示维修工位复制记录及与原段同一槽位的字节关系，只查看给定镜像。它不会决定读权、发布历史、写介质或释放扇区。
+
+旧版校核使用报告字节及段头。执行 `python3 bench/r1-crc-observation.py` 可以读出一对由原有位值和部分擦除位值组成的 R1 样本。两份样本均保留同样的段头。脚本只查看字节流与旧校验值。
